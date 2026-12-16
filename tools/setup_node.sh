@@ -17,17 +17,20 @@ load_nvm() {
 }
 
 get_latest_nvm_version() {
+    # Resolve the tag from the releases/latest redirect instead of the REST
+    # API: the API is rate-limited for unauthenticated callers (CI runners
+    # share IPs) and returns an error body that `jq -r .tag_name` turns into
+    # the literal string "null".
     local version=""
-    if command -v jq &> /dev/null; then
-        version=$(curl -s https://api.github.com/repos/nvm-sh/nvm/releases/latest | jq -r .tag_name)
-    else
-        version=$(curl -s https://api.github.com/repos/nvm-sh/nvm/releases/latest | grep -Po '"tag_name": "\K.*?(?=")')
-    fi
+    version=$(curl -fsSIL -o /dev/null -w '%{url_effective}' \
+        --connect-timeout 5 --max-time 10 \
+        https://github.com/nvm-sh/nvm/releases/latest 2>/dev/null) || version=""
+    version="${version##*/}"
 
-    if [ -z "$version" ]; then
-        echo "v0.40.1"  # Fallback version
-    else
+    if [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
         echo "$version"
+    else
+        echo "v0.42.0"  # Fallback version
     fi
 }
 
@@ -97,7 +100,7 @@ log_header "Node.js Setup"
 if [ ! -d "$HOME/.nvm" ]; then
     NVM_VERSION=$(get_latest_nvm_version)
     log_step 1 "Installing nvm $NVM_VERSION..."
-    curl -o- "https://raw.githubusercontent.com/nvm-sh/nvm/$NVM_VERSION/install.sh" | bash
+    curl -fsSL "https://raw.githubusercontent.com/nvm-sh/nvm/$NVM_VERSION/install.sh" | bash
 else
     log_info "nvm is already installed"
 fi
