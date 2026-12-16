@@ -39,7 +39,7 @@ During installation, you'll be prompted to choose between two installation metho
   - Git: Configuration, SSH key generation, and credential helper setup.
   - Java: Uses SDKMAN for version management. Installs Java (Temurin LTS) and Maven.
   - Python: Uses uv for version management, virtual environments, and dependency management.
-  - Node.js: Uses nvm for version management. Also installs pnpm (via corepack) and TypeScript.
+  - Node.js: Uses nvm for version management. Also installs standalone pnpm 12 and TypeScript 7.
   - Bun: JavaScript runtime and toolkit (alternative to Node.js).
   - Go: Installs Go directly from the official website.
   - Rust: Uses rustup for toolchain management (rustc, cargo, clippy, rustfmt).
