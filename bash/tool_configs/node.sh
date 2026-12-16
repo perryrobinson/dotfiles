@@ -54,12 +54,15 @@ fi
 # =============================================================================
 # pnpm
 # =============================================================================
-# The `pnpm` binary itself is the corepack shim from the node install above.
-# PNPM_HOME is separate: it is where pnpm installs *global* packages
-# (`pnpm add -g`, `pnpm dlx` cache, etc.) and pnpm refuses to do global
-# installs without it being set and on PATH.
+# pnpm 12+ is a standalone native executable (installed by
+# tools/setup_node.sh), linked into $PNPM_HOME/bin together with global
+# packages from `pnpm add -g`. It goes ahead of nvm's node bin above so it
+# wins over any older corepack shim or npm-installed pnpm there.
 export PNPM_HOME="$HOME/.local/share/pnpm"
-case ":$PATH:" in
-    *":$PNPM_HOME:"*) ;;
-    *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
+for _pnpm_dir in "$PNPM_HOME" "$PNPM_HOME/bin"; do
+    case ":$PATH:" in
+        *":$_pnpm_dir:"*) ;;
+        *) export PATH="$_pnpm_dir:$PATH" ;;
+    esac
+done
+unset _pnpm_dir
