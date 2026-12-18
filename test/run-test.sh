@@ -63,6 +63,9 @@ docker run --rm -e DOTFILES_CI=1 "${IMAGE_NAME}:installed" bash -c '
     check "python3 is on PATH" command -v python3
     check "go is on PATH"      command -v go
     check "rustc is on PATH"   command -v rustc
+    check "elan is on PATH"    command -v elan
+    check "lean is on PATH"    command -v lean
+    check "lake is on PATH"    command -v lake
     check "bun is on PATH"     command -v bun
     check "nvim is on PATH"    command -v nvim
     check "pnpm is on PATH"    command -v pnpm
@@ -73,6 +76,10 @@ docker run --rm -e DOTFILES_CI=1 "${IMAGE_NAME}:installed" bash -c '
     check "python3 runs" python3 --version
     check "go runs"      go version
     check "rustc runs"   rustc --version
+    check "elan runs"    elan --version
+    check "lean runs"    lean --version
+    check "lake runs"    lake --version
+    check "elan default is stable" grep -q "^default_toolchain = \"stable\"" ~/.elan/settings.toml
     check "java runs"    java -version
     check "bun runs"     bun --version
     check "pnpm runs"    pnpm --version
