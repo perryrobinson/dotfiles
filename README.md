@@ -43,6 +43,7 @@ During installation, you'll be prompted to choose between two installation metho
   - Bun: JavaScript runtime and toolkit (alternative to Node.js).
   - Go: Installs Go directly from the official website.
   - Rust: Uses rustup for toolchain management (rustc, cargo, clippy, rustfmt).
+  - Lean 4: Uses elan, the official Lean toolchain manager (lean, lake). Sets `stable` as the default; projects pin their own version in `lean-toolchain`. Mathlib is not installed globally.
   - Android: Installs the Android build toolchain for Tauri 2 / Gradle builds (cmdline-tools, platform, build-tools, NDK, Rust Android targets). Requires Java and Rust; no emulator.
   - Neovim: Builds from source with LazyVim configuration. See [top Neovim configs](https://dotfyle.com/neovim/configurations/top) for inspiration.
 - **AI Guidance**: Opinionated steering docs, portable agent skills, and a global AGENTS.md in `config/ai/` — install manually into whichever AI coding tools you use. Skills follow `skills/<name>/SKILL.md`, with supporting references beside it; `config/ai/skills/justfiles/` owns justfile guidance.
@@ -79,6 +80,10 @@ source ~/.bashrc
 
 # For Rust development
 ./tools/setup_rust.sh
+source ~/.bashrc
+
+# For Lean 4 development with elan
+./tools/setup_lean.sh
 source ~/.bashrc
 
 # For Android builds (requires Java and Rust; SDK goes to ~/Android/Sdk)
@@ -121,7 +126,7 @@ chmod +x run-test.sh
 This builds a fresh Ubuntu container, runs the full installation with `DOTFILES_CI=1`, then executes smoke tests that verify:
 
 - Symlinks are created correctly (`.bashrc`, `.bash_aliases`, `.tmux.conf`)
-- All tools are on PATH (`node`, `npm`, `java`, `python3`, `go`, `rustc`, `bun`, `nvim`, `pnpm`)
+- All tools are on PATH (`node`, `npm`, `java`, `python3`, `go`, `rustc`, `elan`, `lean`, `lake`, `bun`, `nvim`, `pnpm`)
 - All tools execute successfully (version checks)
 - Node.js is visible to subprocesses (`env which node`, `bash -c "node --version"`)
 - AI steering templates and justfile skill examples pass their verification scripts (using just 1.59.0)
