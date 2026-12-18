@@ -7,6 +7,7 @@ docker.docker
 golang.go
 jdinhlife.gruvbox
 koenigstag.git-changelists
+leanprover.lean4
 lkqm.gitblame-annotations
 mechatroner.rainbow-csv
 mhutchie.git-graph
