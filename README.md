@@ -44,6 +44,7 @@ During installation, you'll be prompted to choose between two installation metho
   - Go: Installs Go directly from the official website.
   - Rust: Uses rustup for toolchain management (rustc, cargo, clippy, rustfmt).
   - Lean 4: Uses elan, the official Lean toolchain manager (lean, lake). Sets `stable` as the default; projects pin their own version in `lean-toolchain`. Mathlib is not installed globally.
+  - Radicle: Installs Radicle plus the Git (2.47+) and OpenSSH (9.5+) it requires. Git comes from the git-core PPA. If the system OpenSSH is too old, a separate copy is built in `~/.local/opt/openssh`, leaving the system `ssh`/`sshd` alone; apt does not update that copy, so bump `OPENSSH_VERSION` in the script and re-run it for security releases.
   - Android: Installs the Android build toolchain for Tauri 2 / Gradle builds (cmdline-tools, platform, build-tools, NDK, Rust Android targets). Requires Java and Rust; no emulator.
   - Neovim: Builds from source with LazyVim configuration. See [top Neovim configs](https://dotfyle.com/neovim/configurations/top) for inspiration.
 - **AI Guidance**: Opinionated steering docs, portable agent skills, and a global AGENTS.md in `config/ai/` — install manually into whichever AI coding tools you use. Skills follow `skills/<name>/SKILL.md`, with supporting references beside it; `config/ai/skills/justfiles/` owns justfile guidance.
@@ -86,6 +87,10 @@ source ~/.bashrc
 ./tools/setup_lean.sh
 source ~/.bashrc
 
+# For Radicle (upgrades Git and OpenSSH if needed)
+./tools/setup_radicle.sh
+source ~/.bashrc
+
 # For Android builds (requires Java and Rust; SDK goes to ~/Android/Sdk)
 ./tools/setup_android.sh
 source ~/.bashrc
@@ -126,7 +131,7 @@ chmod +x run-test.sh
 This builds a fresh Ubuntu container, runs the full installation with `DOTFILES_CI=1`, then executes smoke tests that verify:
 
 - Symlinks are created correctly (`.bashrc`, `.bash_aliases`, `.tmux.conf`)
-- All tools are on PATH (`node`, `npm`, `java`, `python3`, `go`, `rustc`, `elan`, `lean`, `lake`, `bun`, `nvim`, `pnpm`)
+- All tools are on PATH (`node`, `npm`, `java`, `python3`, `go`, `rustc`, `elan`, `lean`, `lake`, `bun`, `nvim`, `pnpm`, `rad`)
 - All tools execute successfully (version checks)
 - Node.js is visible to subprocesses (`env which node`, `bash -c "node --version"`)
 - AI steering templates and justfile skill examples pass their verification scripts (using just 1.59.0)
@@ -195,6 +200,7 @@ dotfiles/
 │       ├── node.sh             # nvm lazy-loading and Node.js PATH
 │       ├── nvim.sh             # Neovim aliases (vi, vim)
 │       ├── python.sh           # uv configuration
+│       ├── radicle.sh          # Radicle and OpenSSH PATH
 │       └── rust.sh             # Rust/Cargo configuration
 ├── config/                     # Application configurations
 │   ├── nvim/                   # Neovim / LazyVim configuration
@@ -223,6 +229,7 @@ dotfiles/
 │   ├── setup_node.sh           # Installs nvm, Node.js, pnpm, TypeScript
 │   ├── setup_nvim.sh           # Builds Neovim from source
 │   ├── setup_python.sh         # Installs uv and Python
+│   ├── setup_radicle.sh        # Installs Radicle, newer Git and OpenSSH
 │   └── setup_rust.sh           # Installs Rust via rustup
 ├── install.sh                  # Main installation script
 └── README.md                   # This file
