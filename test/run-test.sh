@@ -69,6 +69,7 @@ docker run --rm -e DOTFILES_CI=1 "${IMAGE_NAME}:installed" bash -c '
     check "bun is on PATH"     command -v bun
     check "nvim is on PATH"    command -v nvim
     check "pnpm is on PATH"    command -v pnpm
+    check "rad is on PATH"     command -v rad
 
     echo "--- Tools actually work ---"
     check "node runs"    node --version
@@ -80,6 +81,7 @@ docker run --rm -e DOTFILES_CI=1 "${IMAGE_NAME}:installed" bash -c '
     check "lean runs"    lean --version
     check "lake runs"    lake --version
     check "elan default is stable" grep -q "^default_toolchain = \"stable\"" ~/.elan/settings.toml
+    check "rad runs"     rad --version
     check "java runs"    java -version
     check "bun runs"     bun --version
     check "pnpm runs"    pnpm --version
