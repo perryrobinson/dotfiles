@@ -82,8 +82,6 @@ docker run --rm -e DOTFILES_CI=1 "${IMAGE_NAME}:installed" bash -c '
     check "lake runs"    lake --version
     check "elan default is stable" grep -q "^default_toolchain = \"stable\"" ~/.elan/settings.toml
     check "rad runs"     rad --version
-    check "git is 2.47+" bash -c "printf \"2.47\n%s\n\" \"\$(git --version | cut -d\" \" -f3)\" | sort -VC"
-    check "ssh is 9.5+"  bash -c "printf \"9.5\n%s\n\" \"\$(ssh -V 2>&1 | sed -E \"s/^OpenSSH_([0-9.]+).*/\1/\")\" | sort -VC"
     check "java runs"    java -version
     check "bun runs"     bun --version
     check "pnpm runs"    pnpm --version

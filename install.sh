@@ -193,8 +193,8 @@ install_dev_tools() {
         bash "$DOTFILES_DIR/tools/setup_lean.sh"
     fi
 
-    # Install Radicle (upgrades Git and OpenSSH if needed)
-    if confirm "Do you want to install Radicle (upgrades Git and OpenSSH if needed)?"; then
+    # Install Radicle
+    if confirm "Do you want to install Radicle?"; then
         bash "$DOTFILES_DIR/tools/setup_radicle.sh"
     fi
 
